@@ -21,4 +21,6 @@ bool validateStartingRoom(int startFloor, int startRoom,
 const char* getEntityName(char entitySymbol);
 const char* getRoomName(int floor,int room);
 
+int countReachableRooms(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],bool hasKey,bool lift2Works);
+
 #endif // LEVEL_H
