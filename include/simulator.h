@@ -43,5 +43,5 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
                                 int& entityCount);
 
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]);
-
+void setEchoInput(bool enabled);
 #endif // SIMULATOR_H

@@ -554,8 +554,7 @@ cout << "Unknown command. Type 'help' if you are having trouble."<<endl;
 }
 }
 FinishSession(PlayerFloor, PlayerRoom, Energy, Time, Score, Inventory, InventoryCount, Objectives, EmergencyTripsLeft, RoomEntities, EntityCounts);
-}  
-
+}
 
 
 
