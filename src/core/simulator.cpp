@@ -499,7 +499,7 @@ Audit("LOAD", Energy, Time, Score);
 else if (stringEquals(Tokens[0], "move"))
 {
 int F = 0, R = 0;
-bool Parsed = (n == 2 )&& (parseRoomToken(Tokens[1], F, R)) || (n == 3 && parseIntToken(Tokens[1], F)) && (parseIntToken(Tokens[2], R));
+    bool Parsed = ((n == 2) && parseRoomToken(Tokens[1], F, R)) || ((n == 3) && parseIntToken(Tokens[1], F) && parseIntToken(Tokens[2], R));
 if (!Parsed) 
 {
 cout << "Usage: move <floor> <room>  or  move F3-R1"<<endl;
