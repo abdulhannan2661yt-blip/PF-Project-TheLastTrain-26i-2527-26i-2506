@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include "util.h"
+#include "physics.h"
 using namespace std;
 
 static const char* ROOM_DESIGNATION[NUM_FLOORS][ROOMS_PER_FLOOR] = {
@@ -201,7 +202,7 @@ bool parseMapLines(char** lines,int lineCount,char horizontalConn[NUM_FLOORS][RO
                 horizontalConn[floor-1][r-1]=type;
             }
             if(i+1>=lineCount){
-                cout << "Map error: item line missing for floor" << floor << endl;
+                cout << "Map error: item line missing for floor " << floor << endl;
                 return false;
             }
             char* itemLine=lines[i+1];
@@ -236,7 +237,7 @@ bool parseMapLines(char** lines,int lineCount,char horizontalConn[NUM_FLOORS][RO
     }
     for(int f=0; f<NUM_FLOORS; f++){
         if(!floorFound[f]){
-            cout << "Map error: floor " << f+1 << "not found." <<endl;
+            cout << "Map error: floor " << f+1 << " not found." <<endl;
             return false;
         }
     }
@@ -425,19 +426,51 @@ file.close();
 return true;
 }
 
-bool validateStartingRoom(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1])
-{
-    (void)horizontalConn;
+
+
+    
+int countReachableRooms(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],bool hasKey,bool lift2Works){
+    if(startFloor<1 ||startFloor>NUM_FLOORS|| startRoom<1||startRoom>ROOMS_PER_FLOOR){
+        return 0;
+    }
+    bool visited[TOTAL_ROOMS]={};
+    int queue[TOTAL_ROOMS];
+    int head=0;
+    int tail=0;
+    int startId=(startFloor-1)*ROOMS_PER_FLOOR+(startRoom-1);
+    visited[startId]=true;
+    queue[tail]=startId;
+    tail++;
+    while(head<tail){
+        int current=queue[head];
+        head++;
+        int cf=current/ROOMS_PER_FLOOR+1;
+        int cr=current%ROOMS_PER_FLOOR+1;
+        for(int next=0;next<TOTAL_ROOMS;next++){
+            if(visited[next]){
+                continue;
+            }
+            int nf=next/ROOMS_PER_FLOOR+1;
+            int nr=next%ROOMS_PER_FLOOR+1;
+            char type=CONN_NONE;
+            if(!isDirectlyConnected(cf,cr,nf,nr,horizontalConn,type)){
+                continue;
+            }
+            if(type==CONN_LOCKED_DOOR&&!hasKey){
+                continue;
+            }if(type==CONN_LIFT2&&!lift2Works){
+                continue;
+            }
+            visited[next]=true;
+            queue[tail]=next;
+            tail++;
+        }
+    }
+    return tail;
+}bool validateStartingRoom(int startFloor,int startRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1]){
     if(startFloor<1||startFloor>NUM_FLOORS){
         return false;
     }
-    if(startRoom<1||startRoom>ROOMS_PER_FLOOR){
-        return false;
-    }
-    return true;
+    return countReachableRooms(startFloor,startRoom,horizontalConn,true,true)==TOTAL_ROOMS;
 }
-
-    
-    
-    
     

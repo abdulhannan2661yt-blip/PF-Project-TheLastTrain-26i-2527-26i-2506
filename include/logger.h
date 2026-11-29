@@ -24,5 +24,5 @@ void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
                             const bool objectives[NUM_OBJECTIVES], bool victory);
 void logAuditEntry(const char* action,int energy,int time,int score);
-
+bool splitKeyValue(char* line,char*& key,char*& value);
 #endif // LOGGER_H
