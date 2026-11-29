@@ -1,0 +1,29 @@
+F4-R2
+collect $
+move 4 3
+move 3 2
+move 9 9
+move 4
+move a b
+unlock 123
+collect ^
+collect %
+use *
+dance
+save
+move 4 1
+move 5 1
+unlock 123
+move 5 2
+move 5 3
+move 5 4
+move 2 4
+move 2 3
+move 1 2
+move 1 1
+move 2 1
+move 3 1
+move 3 2
+load
+inspect
+quit
