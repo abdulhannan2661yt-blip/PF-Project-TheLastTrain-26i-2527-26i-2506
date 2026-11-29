@@ -7,7 +7,6 @@
 #include "util.h"
 #include <iostream>
 #include <cstdio>
-#include <cstring>
 using namespace std;
 
 static const char* Save_File="out/savegame.txt";
