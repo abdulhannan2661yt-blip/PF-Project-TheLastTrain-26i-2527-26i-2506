@@ -87,7 +87,7 @@ bool handleMoveCommand(int TargetFloor,int TargetRoom,int& CurrentFloor,int& Cur
 {
 if ((TargetFloor < 1) || (TargetFloor > NUM_FLOORS) || (TargetRoom < 1) || (TargetRoom > ROOMS_PER_FLOOR)) 
 {
-cout << "The Room Number that you have entered is invalid."<<endl;
+cout << "The Room Number that you have entered is invalid.";
 return false;
 }
 if ((TargetFloor == CurrentFloor) && (TargetRoom == CurrentRoom)) 
