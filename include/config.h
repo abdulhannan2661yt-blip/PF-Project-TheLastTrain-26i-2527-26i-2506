@@ -18,7 +18,8 @@ const int MAX_INVENTORY_CAPACITY = 10;
 const int MAX_ENTITIES_PER_ROOM = 5;
 const int MAX_NAME_LEN = 32;
 const int MAX_LINE_LEN = 256;
-
+const int AUDIT_LINE_LEN = 40;
+const int EMERGENCY_TRIPS_GRANTED = 3;
 // --- Resource Action Costs ---
 const int COST_MOVE_ORDINARY_ENERGY = -2;
 const int COST_MOVE_ORDINARY_TIME   = -1;
